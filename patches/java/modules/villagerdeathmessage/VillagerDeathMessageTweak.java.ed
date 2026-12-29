@@ -1,0 +1,13 @@
+32c
+                    world = Language.text("menu.overworld", "§aOverworld");
+.
+30c
+                    world = Language.text("menu.end", "§dThe End");
+.
+27c
+                    world = Language.text("menu.nether", "§cThe Nether");
+.
+2a
+import com.github.sachin.tweakin.Language;
+
+.

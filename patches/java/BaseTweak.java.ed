@@ -1,3 +1,9 @@
+105c
+                var value = YamlConfiguration.loadConfiguration(configFile);
+                if (configFilePath.equals("mob-heads/heads.yml") || configFilePath.equals("mini-blocks/mini-blocks.yml")) {
+                    Language.translateDefaults(value, configFilePath.substring(0, configFilePath.length() - 4));
+                }
+.
 61c
         this.shouldEnable = config.getBoolean("enabled",false);
 .

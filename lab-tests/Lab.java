@@ -1,4 +1,6 @@
 package lab;
+import com.github.sachin.tweakin.Language;
+import com.github.sachin.tweakin.gui.PagedGuiHolder;
 import org.bukkit.*;
 import org.bukkit.block.*;
 import org.bukkit.entity.*;
@@ -128,8 +130,10 @@ public class Lab extends JavaPlugin implements Listener{
             ok(inv.getSize()==54,"no menu");
             first=plugin.getTweakManager().getTweakList().getFirst().getName();
             guiSlot=-1;
-            for(int i=0;i<54;i++)if(inv.getItem(i)!=null&&inv.getItem(i).getItemMeta().getDisplayName().contains(first))guiSlot=i;
+            var menu=(PagedGuiHolder)inv.getHolder();
+            for(int i=0;i<54;i++)if(inv.getItem(i)!=null&&menu.getTweakName(inv.getItem(i))==module(first))guiSlot=i;
             ok(guiSlot>=0,"missing first module");
+            ok(inv.getItem(guiSlot).getItemMeta().getDisplayName().contains(Language.name(first)),"menu language");
             press(guiSlot,ClickType.LEFT);
             ok(!plugin.getTweakManager().getGuiMap().get(plugin.getTweakManager().getTweakFromName(first)),"toggle");
             p.closeInventory();
@@ -141,7 +145,7 @@ public class Lab extends JavaPlugin implements Listener{
             p.performCommand("twn");
             press(53,ClickType.LEFT); press(53,ClickType.LEFT);
             var inv=p.getOpenInventory().getTopInventory();
-            ok(inv.getItem(guiSlot).getItemMeta().getDisplayName().contains(plugin.getTweakManager().getTweakList().getLast().getName()),"page 3");
+            ok(((PagedGuiHolder)inv.getHolder()).getTweakName(inv.getItem(guiSlot))==plugin.getTweakManager().getTweakList().getLast(),"page 3");
             press(guiSlot,ClickType.RIGHT);
         });
         step(8,"settings and invalid input",()->{

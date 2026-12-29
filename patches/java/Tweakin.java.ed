@@ -25,8 +25,19 @@
 197c
         if (tweakManager != null) for(BaseTweak t : tweakManager.getTweakList()){
 .
+185,186c
+        if (messageManager == null) messageManager = new Message(plugin);
+        else messageManager.reload();
+.
+180a
+        Language.reload(this);
+.
+129,130d
 127d
-96,123d
+96,123c
+        this.saveDefaultConfig();
+        this.reloadConfig();
+.
 80,86c
         this.isRunningPaper = true;
 .

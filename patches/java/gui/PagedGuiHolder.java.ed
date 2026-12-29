@@ -1,6 +1,9 @@
 147c
         if((page + 1) * maxItemsPerPage < items.size()){
 .
+123c
+        this.inventory = Bukkit.createInventory(this, 54, Language.text("menu.title", "Tweaks"));
+.
 103a
         if (!e.isLeftClick()) return;
         int slot = plugin.getTweakManager().getTweakList().indexOf(tweak);
@@ -27,8 +30,23 @@
             handleMiscClicks(e);
             return;
 .
-48a
+55,56c
+        String name = meta.getPersistentDataContainer().get(Tweakin.getKey("menu-tweak-id"), org.bukkit.persistence.PersistentDataType.STRING);
+        return name == null ? null : plugin.getTweakManager().getTweakFromName(name);
+.
+48c
+        meta.getPersistentDataContainer().set(Tweakin.getKey("menu-tweak-id"), org.bukkit.persistence.PersistentDataType.STRING, display);
+        meta.setDisplayName(ChatColor.YELLOW + Language.name(display));
         var lore = meta.hasLore() ? new ArrayList<>(meta.getLore()) : new ArrayList<String>();
-        lore.add(ChatColor.GRAY + "Right-click for settings");
+        String description = Language.text("tweaks." + display + ".description", "");
+        if (!description.isEmpty()) {
+            lore.add(ChatColor.WHITE + description);
+            lore.add(ChatColor.DARK_GRAY + display);
+        }
+        lore.add(ChatColor.GRAY + Language.text("menu.controls", "Left-click to toggle, right-click for settings"));
         meta.setLore(lore);
+.
+2a
+import com.github.sachin.tweakin.Language;
+
 .

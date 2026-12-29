@@ -1,3 +1,8 @@
+31c
+        meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', Language.pose(id, display)));
+.
 3c
+import com.github.sachin.tweakin.Language;
+
 import com.github.sachin.tweakin.paper.NBTItem;
 .

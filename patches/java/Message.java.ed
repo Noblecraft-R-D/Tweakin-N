@@ -1,0 +1,5 @@
+32a
+        this.messages = YamlConfiguration.loadConfiguration(file);
+        Language.translateDefaults(messages, "messages");
+.
+27d

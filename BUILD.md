@@ -12,6 +12,10 @@ For an offline build, supply an existing Git checkout that contains the pinned t
 
 The script checks both input JARs by SHA-256. It compiles gameplay code from source. The original distribution supplies ACF, locales, MorePersistentDataTypes, compatibility classes and the WorldGuard flag base classes. Keep the upstream sources, server libraries and local builds out of Git.
 
+## Language checks
+
+Run `./lab-tests/build.ps1` after building the plugin. It checks both languages against the packaged JAR, verifies all 57 default switches and checks that custom item names and messages survive a language change. It then builds the separate test plugin without starting a server.
+
 ## Server tests
 
 **The test plugin changes blocks, inventories and settings. Only run it on a disposable local world.** It is built separately with `./lab-tests/build.ps1`. The lab guard expects a dedicated server on `127.0.0.1:25589`, a `.noblecraft-lab` marker file and a world named `lab-world`. The test plugin writes to an area around 104, 80, 104 and places a block at cloud height.

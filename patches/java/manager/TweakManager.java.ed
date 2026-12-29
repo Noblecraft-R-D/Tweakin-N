@@ -1,3 +1,8 @@
+314,316c
+        player.sendMessage(ChatColor.translateAlternateColorCodes('&', Language.text("notice.welcome", "&eThank you for installing &6Tweakin!!")));
+        player.sendMessage(ChatColor.translateAlternateColorCodes('&', Language.text("notice.first", "&eTweakin is installed on server for the first time..")));
+        player.sendMessage(ChatColor.translateAlternateColorCodes('&', Language.text("notice.default", "&e&lAll tweaks are disabled by default, they can be enabled by using &6&l/tweakin toggle &e&lingame or &6&l/tweakin toggle [tweak-name] &e&lin console")));
+.
 283,288c
         tweakList.add(new RightClickArmor());
 .
@@ -6,4 +11,27 @@
         tweakList.add(new BetterSignEditTweak());
         tweakList.add(new ReachAroundTweak());
         tweakList.add(new JumpyBoatsTweak());
+.
+185,187c
+                plugin.getServer().getConsoleSender().sendMessage(ChatColor.translateAlternateColorCodes('&', Language.text("notice.none", "&eAll tweaks seems to be disabled, use &6/tw toggle &eor &6/tw &6toggle [tweak-name]")));
+                plugin.getServer().getConsoleSender().sendMessage(ChatColor.translateAlternateColorCodes('&', Language.text("notice.enable", "&eto enable some!!")));
+                plugin.getServer().getConsoleSender().sendMessage(ChatColor.translateAlternateColorCodes('&', Language.text("notice.config", "&cDo not use &6config.yml &cto toggle tweaks")));
+.
+178,180c
+                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', Language.text("notice.none", "&eAll tweaks seems to be disabled, use &6/tw toggle &eor &6/tw &6toggle [tweak-name]")));
+                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', Language.text("notice.enable", "&eto enable some!!")));
+                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', Language.text("notice.config", "&cDo not use &6config.yml &cto toggle tweaks")));
+.
+134,136c
+            sendConsoleMessage(Language.text("notice.welcome", "&eThank you for installing &6Tweakin!!"));
+            sendConsoleMessage(Language.text("notice.first", "&eTweakin is installed on server for the first time.."));
+            sendConsoleMessage(Language.text("notice.default", "&e&lAll tweaks are disabled by default, they can be enabled by using &6&l/tweakin toggle &e&lingame or &6&l/tweakin toggle [tweak-name] &e&lin console"));
+.
+124a
+        plugin.reloadMiscItems();
+.
+113d
+2a
+import com.github.sachin.tweakin.Language;
+
 .

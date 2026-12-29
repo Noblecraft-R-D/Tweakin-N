@@ -4,6 +4,40 @@
 366c
         if(tweak.getPoseManager().removePose(id)){
 .
+362c
+            sender.sendMessage(messageManager.getMessage("tweak-is-disabled").replace("%tweak%", Language.label("better-armorstands")));
+.
+329c
+            player.sendMessage(messageManager.getMessage("tweak-is-disabled").replace("%tweak%", Language.label("better-armorstands")));
+.
+291c
+            sender.sendMessage(messageManager.getMessage("tweak-is-disabled").replace("%tweak%", Language.label("mini-blocks")));
+.
+251c
+            sender.sendMessage(messageManager.getMessage("tweak-is-disabled").replace("%tweak%", Language.label("mob-heads")));
+.
+237c
+        sender.sendMessage(messageManager.getMessage("gave-item").replace("%item%", Language.label(args[1])).replace("%player%", player.getName()));
+.
+201c
+                builder.append(ChatColor.YELLOW+Language.name(s)+ChatColor.RESET+", ");
+.
+199c
+            builder.append(ChatColor.translateAlternateColorCodes('&', Language.text("menu.incompatible", "&e&lIncompatible Tweaks") + "("+plugin.getTweakManager().getIncompaitableTweaks().size()+")")+"\n"+ChatColor.RESET+ChatColor.YELLOW+Language.text("menu.details", "See config.yml for details")+"\n");
+.
+194c
+            builder.append(ChatColor.RED+Language.name(s)+ChatColor.RESET+", ");
+.
+192c
+        builder.append(ChatColor.translateAlternateColorCodes('&', Language.text("menu.disabled", "&c&lDisabled Tweaks") + "("+disabled.size()+")")+"\n");
+.
+189c
+            builder.append(ChatColor.GREEN+Language.name(s)+ChatColor.RESET+", ");
+.
+186,187c
+        builder.append(ChatColor.YELLOW+Language.text("menu.list", "--------==Tweak-List==--------") + "\n");
+        builder.append(ChatColor.translateAlternateColorCodes('&', Language.text("menu.enabled", "&a&lEnabled Tweaks") + "("+enabled.size()+")")+"\n");
+.
 166a
     @Subcommand("set")
     @CommandCompletion("@tweaklist")
@@ -16,17 +50,21 @@
         }
         var tweak = args.length == 0 ? null : plugin.getTweakManager().getTweakFromName(args[0]);
         if (tweak == null || args.length > 3) {
-            sender.sendMessage("/tw set <tweak> [option] [value]");
+            sender.sendMessage(Language.text("menu.usage", "/tw set <tweak> [option] [value]"));
             return;
         }
         var section = tweak.getConfig();
         if (args.length == 1) {
-            sender.sendMessage(ChatColor.GOLD + tweak.getName() + " | Click a setting to edit");
+            if (section.getKeys(true).stream().noneMatch(key -> editable(key, section.get(key)))) {
+                sender.sendMessage(Language.label(tweak.getName()) + "  " + Language.text("menu.empty", "No in-game settings for this tweak."));
+                return;
+            }
+            sender.sendMessage(ChatColor.GOLD + Language.label(tweak.getName()) + "  " + Language.text("menu.edit", "Click a setting to edit"));
             for (String key : section.getKeys(true)) {
                 Object current = section.get(key);
                 if (!editable(key, current)) continue;
                 String command = "/tw set " + args[0] + " " + key + " ";
-                sender.sendMessage(net.kyori.adventure.text.Component.text(key + " = " + current)
+                sender.sendMessage(net.kyori.adventure.text.Component.text(Language.setting(key) + " = " + current)
                         .clickEvent(net.kyori.adventure.text.event.ClickEvent.suggestCommand(command)));
             }
             return;
@@ -34,7 +72,7 @@
         String key = args[1];
         Object old = section.get(key);
         if (!editable(key, old)) {
-            sender.sendMessage("Choose a setting from /tw set " + args[0] + ". Use /tw toggle for enabled.");
+            sender.sendMessage(Language.text("menu.choose", "Choose a setting from /tw set %id%. Use /tw toggle for enabled.").replace("%id%", args[0]));
             return;
         }
         if (args.length == 2) {
@@ -54,7 +92,7 @@
             config.load(file);
             String path = args[0] + "." + key;
             if (!old.equals(config.get(path))) {
-                sender.sendMessage("Configuration changed on disk. Run /tw reload first.");
+                sender.sendMessage(Language.text("menu.changed", "Configuration changed on disk. Run /tw reload first."));
                 return;
             }
             config.set(path, value);
@@ -63,9 +101,9 @@
             Object saved = tweak.getConfig().get(key);
             sender.sendMessage(path + " = " + saved);
         } catch (IllegalArgumentException invalid) {
-            sender.sendMessage("Invalid value for " + key + ". Current value = " + old);
+            sender.sendMessage(Language.text("menu.invalid", "Invalid value for %key%. Current value = ").replace("%key%", Language.setting(key)) + old);
         } catch (java.io.IOException | org.bukkit.configuration.InvalidConfigurationException ex) {
-            sender.sendMessage("Could not save config.yml. Check the server log.");
+            sender.sendMessage(Language.text("menu.error", "Could not save config.yml. Check the server log."));
             plugin.getLogger().severe(ex.getMessage());
         }
     }
@@ -98,6 +136,27 @@
     }
 
 .
+159c
+                sender.sendMessage(messageManager.getMessage(Language.text("menu.registered", "&6Registered &e%count% &6tweaks successfully").replace("%count%", String.valueOf(registeredTweaks))));
+.
+155c
+                    sender.sendMessage(messageManager.getMessage("tweak-enabled").replace("%tweak%", Language.label(args[0])));
+.
+151c
+                    sender.sendMessage(messageManager.getMessage("tweak-disabled").replace("%tweak%", Language.label(args[0])));
+.
+124c
+                    sender.sendMessage(messageManager.getMessage("tweak-status-disabled").replace("%tweak%", Language.label(args[0])));
+.
+122c
+                    sender.sendMessage(messageManager.getMessage("tweak-status-enabled").replace("%tweak%", Language.label(args[0])));
+.
+105c
+            sender.sendMessage(messageManager.getMessage(Language.text("menu.registered", "&6Registered &e%count% &6tweaks successfully").replace("%count%", String.valueOf(registeredTweaks))));
+.
+72c
+                        .replace("%description%",Language.help(info.perm(), info.description()));
+.
 42a
         if (args.length == 0 && sender instanceof Player && hasPermission(sender, "command.toggle")) {
             onConfigureCommand(sender, args);
@@ -108,6 +167,8 @@
 @CommandAlias("tw|tweakin|twn")
 .
 3,4c
+import com.github.sachin.tweakin.Language;
+
 import com.github.sachin.tweakin.acf.BaseCommand;
 import com.github.sachin.tweakin.acf.annotation.*;
 .

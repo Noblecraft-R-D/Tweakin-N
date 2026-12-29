@@ -2,6 +2,7 @@
 
 .
 72c
+        if (shouldEnable()) for (GuiItems button : GuiItems.values()) button.refresh();
         if (poseManager == null) this.poseManager = new PoseManager(this,posesFile);
         if (registered && shouldEnable()) poseManager.loadPoses();
 .

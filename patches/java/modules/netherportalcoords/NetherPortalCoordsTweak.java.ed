@@ -1,3 +1,10 @@
+61c
+                meta.setDisplayName(Language.text("menu.tracking", "Tracking"));
+.
 4c
 import com.github.sachin.tweakin.paper.NBTItem;
+.
+2a
+import com.github.sachin.tweakin.Language;
+
 .

@@ -1,3 +1,11 @@
+451a
+        refresh();
+    }
+
+    public void refresh() {
+        FileConfiguration config = Tweakin.getPlugin().getMiscItems().CONFIG;
+.
+447d
 7c
 import com.github.sachin.tweakin.morepersistentdatatypes.DataType;
 .

@@ -1,3 +1,9 @@
+129c
+        if(!isSimilar(item)) return;
+.
 114c
             else if (block.isReplaceable()) {
+.
+46c
+            if(isSimilar(e.getItem())){
 .

@@ -1,3 +1,19 @@
+48a
+    @Override
+    public void reload() {
+        super.reload();
+        if (shouldEnable() && (Language.changed() || !registered)) {
+            for (Head head : Head.values()) {
+                if (head.getSkull().getType() == Material.PLAYER_HEAD) head.reload();
+            }
+        }
+    }
+
+.
 5c
 import com.github.sachin.tweakin.paper.NBTItem;
+.
+2a
+import com.github.sachin.tweakin.Language;
+
 .

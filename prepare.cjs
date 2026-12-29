@@ -59,6 +59,7 @@ function prepare(repo, jar) {
     catch (err) { throw Error(file + ' — ' + err.message); }
   }
   fs.cpSync(path.join(__dirname, 'src/main/java'), path.join(root, 'java'), {recursive: true});
+  fs.cpSync(path.join(__dirname, 'src/main/resources'), path.join(root, 'resources'), {recursive: true});
   const defaults = fs.readFileSync(path.join(root, 'resources/config.yml'), 'utf8');
   const names = [...defaults.matchAll(/^([a-z-]+):\s+enabled: (true|false)/gm)];
   const checks = fs.readFileSync(path.join(__dirname, 'lab-tests/checks.txt'), 'utf8').trim().split('\n').map(line => line.split(' ')[0]);

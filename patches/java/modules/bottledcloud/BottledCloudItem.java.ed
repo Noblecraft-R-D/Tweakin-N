@@ -1,6 +1,9 @@
 146c
             if(cube.getUniqueId().equals(en.cube.getUniqueId())){
 .
+125c
+            if(isSimilar(e.getItem())){
+.
 63c
         if(e.getHand() != EquipmentSlot.HAND || !hasPermission(player, Permissions.BOTTLEDCLOUD_USE)) return;
 .

@@ -1,3 +1,16 @@
+222,230c
+        if (degrees <= 22.5) return Language.text("directions.S", "S");
+        if (degrees <= 67.5) return Language.text("directions.SW", "SW");
+        if (degrees <= 112.5) return Language.text("directions.W", "W");
+        if (degrees <= 157.5) return Language.text("directions.NW", "NW");
+        if (degrees <= 202.5) return Language.text("directions.N", "N");
+        if (degrees <= 247.5) return Language.text("directions.NE", "NE");
+        if (degrees <= 292.5) return Language.text("directions.E", "E");
+        if (degrees <= 337.5) return Language.text("directions.SE", "SE");
+        return Language.text("directions.S", "S");
+.
 3c
+import com.github.sachin.tweakin.Language;
+
 import com.github.sachin.tweakin.acf.BaseCommand;
 .

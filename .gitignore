@@ -1,0 +1,19 @@
+# Only publish the plugin sources, docs, build recipe and the selected beta.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/README.zh-CN.md
+!/settings.gradle
+!/build.gradle
+!/src/
+!/downloads/
+/downloads/*
+!/downloads/Tweakin-N-0.1.0-beta.2.jar
+*.log
+*.class
+*.key
+*.pem
+.env*
+.DS_Store
+Thumbs.db

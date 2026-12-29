@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+}
+
+layout.buildDirectory = file('out')
+
+group = 'cn.noblecraft'
+def descriptor = file('src/main/resources/plugin.yml').getText('UTF-8')
+version = (descriptor =~ /(?m)^version: '([a-z0-9.-]+)'/)[0][1]
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+repositories {
+    mavenCentral()
+    maven { url = uri('https://repo.papermc.io/repository/maven-public/') }
+}
+
+dependencies {
+    if (providers.gradleProperty('offlineLib').isPresent()) {
+        compileOnly fileTree(dir: providers.gradleProperty('offlineLib').get(), include: '*.jar')
+    } else {
+        compileOnly 'io.papermc.paper:paper-api:26.3.build.258-stable'
+        compileOnly 'org.yaml:snakeyaml:2.2'
+    }
+
+}
+
+configurations.testImplementation.extendsFrom(configurations.compileOnly)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-proc:none', '-Xlint:deprecation', '-Werror'])
+}
+
+// Checks is a standalone test runner. Load the packaged classes so that missing
+// entries and accidental bundled dependencies fail the build.
+
+def checkPlugin = tasks.register('checkPlugin', JavaExec) {
+    dependsOn tasks.jar, tasks.testClasses
+    classpath = sourceSets.test.output + files(tasks.jar.archiveFile) + configurations.testRuntimeClasspath
+    mainClass = 'cn.noblecraft.tweaks.Checks'
+    jvmArgs '-Xverify:all'
+    args tasks.jar.archiveFile.get().asFile.absolutePath
+}
+tasks.named('test') { enabled = false; dependsOn checkPlugin }

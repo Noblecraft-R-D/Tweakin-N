@@ -1,0 +1,77 @@
+name: Tweakin-N
+main: cn.noblecraft.tweaks.TweakinN
+version: '0.1.0-beta.2'
+api-version: '26.3'
+author: Noblecraft
+description: Noblecraft 生存服原版玩法增强
+softdepend: [WorldGuard, WorldEdit, CoreProtect, ItemsAdder, InvisibleItemFrames, Tweakin]
+commands:
+  tweakinn:
+    aliases: [twn, tweakin-n]
+    description: 查看或重载玩法模块
+    usage: /tweakinn [list|status|reload]
+permissions:
+  tweakinn.admin:
+    default: op
+  tweakinn.list:
+    default: true
+  tweakinn.use.chicken-shearing:
+    description: 剪刀拔毛
+    default: true
+  tweakinn.use.grab-chicken:
+    description: 滑翔鸡
+    default: true
+  tweakinn.use.jumpy-boats:
+    description: 跳船
+    default: true
+  tweakinn.use.anvil-repair:
+    description: 铁块修复铁砧
+    default: true
+  tweakinn.use.cauldron-concrete:
+    description: 炼药锅固化混凝土
+    default: true
+  tweakinn.use.cauldron-mud:
+    description: 炼药锅制作泥巴
+    default: true
+  tweakinn.use.lectern-page-reset:
+    description: 讲台书页重置
+    default: true
+  tweakinn.use.hoe-harvesting:
+    description: 潜行范围收割
+    default: true
+  tweakinn.use.shear-item-frame:
+    description: 剪刀切换展示框显隐
+    default: true
+  tweakinn.use.pat-dogs:
+    description: 拍拍猫狗
+    default: true
+  tweakinn.use.lava-bucket-trash-can:
+    description: 岩浆桶永久销毁物品
+    default: true
+  tweakinn.use.confetti-creepers:
+    description: 盛典苦力怕
+    default: true
+  tweakinn.use.silence-mobs:
+    description: 命名牌静音
+    default: true
+  tweakinn.use.poison-potato-usage:
+    description: 永远是宝宝
+    default: true
+  tweakinn.use.custom-shaped-portals:
+    description: 异形下界传送门
+    default: true
+  tweakinn.use.noteblock-mob-sounds:
+    description: 怪物音符盒
+    default: true
+  tweakinn.use.better-ladder:
+    description: 梯子向下延伸
+    default: true
+  tweakinn.use.lapis-in-table:
+    description: 附魔台存物
+    default: true
+  tweakinn.use.better-sign-edit:
+    description: 告示牌编辑
+    default: true
+  tweakinn.use.storm-channeling:
+    description: 求雨仪式
+    default: true

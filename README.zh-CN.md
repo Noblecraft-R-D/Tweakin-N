@@ -2,21 +2,12 @@
 
 [English](README.md) · [下载源码](https://github.com/Noblecraft-R-D/Tweakin-N/archive/refs/heads/main.zip) · [构建 JAR](#构建-jar)
 
-我们把 sachingorkar 的 [Tweakin](https://github.com/sachingorkar102/Tweakin) 移植到了 Paper 26.3，叫 Tweakin-N，由 Noblecraft R&D 维护。
-
-最早的 Beta 版只做了我们在旧服 Wiki 里找到的 19 项玩法。这一版直接从原作者的源码接着改，保留了 57 个开关和原来的管理菜单。**新装时全部关闭。**
-
-## 从旧版迁移
-
-如果你在用 Tweakin-N 0.1.0 Beta，停服前先让玩家取出附魔台里存的物品。备份存档和插件目录，再移走旧 JAR 和 `plugins/Tweakin-N/`。旧配置里的 `modules` 和 `tweakinn.*` 权限已经不适用。检测到旧配置时，新版会停止加载，保留原文件。
-
-同一台服只装一份。原版 Tweakin 和 Tweakin-N 不能一起开。我们还没在正式服存档上验证旧物品迁移。
+我们把 sachingorkar 的 [Tweakin](https://github.com/sachingorkar102/Tweakin) 移植到了 Paper 26.3，命名为Tweakin-N，由 Noblecraft R&D 维护。
+原插件的特性可参考作者的旧Spigot页面：https://www.spigotmc.org/resources/tweakin-1-17-1-21-7.93444/
 
 ## 配置与权限
 
-- 输入 `/twn` 或 `/tw toggle` 打开菜单。左键切换玩法，关掉菜单后生效。右键在聊天栏查看参数，点参数名会填好命令，补上数值或 `true`、`false` 再发送。
-- `/tw toggle jumpy-boats` 切换船跳跃，`/tw status jumpy-boats` 查看当前状态。想把冷却调到 30 tick，输入 `/tw set jumpy-boats cooldown 30`。调参数不会打开玩法。
-- 用 `/tw tweak-list` 查看各项开关。列表、世界名和文字等直接改 `plugins/Tweakin-N/config.yml`，再用 `/tw reload` 重读。**开关用菜单或命令改**，重载时插件会把菜单状态写回文件。
+- 输入 `/twn` 或 `/tw toggle` 打开菜单。
 - OP 默认有 `tweakin.command.*`。只给管理菜单和调参权限时，分别授予 `tweakin.command.toggle` 和 `tweakin.command.set`。玩法的 `check-permissions` 默认关闭。需要单独限制时，打开对应项的权限检查，节点见配置注释。需要排除的世界填在该项的 `black-list-worlds` 里。
 
 ## 玩法和默认设置
@@ -99,12 +90,6 @@
 | `elytra-bombing` | 滑翔时拿打火石或火焰弹右键，投下一枚背包里的 TNT。冷却 60 tick。 |
 | `storm-channeling` | 在 Y 310–320 投出引雷三叉戟，飞到 Y 350–365 时触发雷雨，额外消耗 100 点耐久。 |
 | `broadcast-sound-nerf` | 超过 40 格时，过滤凋灵生成、末影龙死亡和末地传送门开启的全局音效。 |
-
-## 测试范围
-
-我们在 Paper 26.3 build 258、Java 25 上，用模拟玩家和服务端事件跑了两轮[本地测试](lab-tests/checks.txt)。每轮 57 项玩法都至少测了一条操作路径，另测了菜单保存、权限、重载和全部关闭后的清理。测试时把部分随机掉率调到 100%，也改过引雷高度和世界配对。
-
-客户端上的粒子、音效和操作手感，多人同时操作同一容器，以及 WorldGuard、ItemsAdder 等插件的联动还没测。
 
 ## 构建 JAR
 

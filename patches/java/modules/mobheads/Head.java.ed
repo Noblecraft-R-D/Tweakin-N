@@ -1,0 +1,25 @@
+220,239c
+    PALE_WOLF("WOLF",(entity) -> !((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:PALE")),
+    PALE_ANGRY_WOLF("WOLF",(entity) -> ((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:PALE")),
+
+
+    ASHEN_WOLF("WOLF",(entity) -> !((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:ASHEN")),
+    ASHEN_ANGRY_WOLF("WOLF",(entity) -> ((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:ASHEN")),
+    BLACK_WOLF("WOLF",(entity) -> !((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:BLACK")),
+    BLACK_ANGRY_WOLF("WOLF",(entity) -> ((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:BLACK")),
+    CHESTNUT_WOLF("WOLF",(entity) -> !((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:CHESTNUT")),
+    CHESTNUT_ANGRY_WOLF("WOLF",(entity) -> ((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:CHESTNUT")),
+    RUSTY_WOLF("WOLF",(entity) -> !((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:RUSTY")),
+    RUSTY_ANGRY_WOLF("WOLF",(entity) -> ((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:RUSTY")),
+    SNOWY_WOLF("WOLF",(entity) -> !((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:SNOWY")),
+    SNOWY_ANGRY_WOLF("WOLF",(entity) -> ((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:SNOWY")),
+    SPOTTED_WOLF("WOLF",(entity) -> !((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:SPOTTED")),
+    SPOTTED_ANGRY_WOLF("WOLF",(entity) -> ((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:SPOTTED")),
+    STRIPED_WOLF("WOLF",(entity) -> !((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:STRIPED")),
+    STRIPED_ANGRY_WOLF("WOLF",(entity) -> ((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:STRIPED")),
+    WOODS_WOLF("WOLF",(entity) -> !((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:WOODS")),
+    WOODS_ANGRY_WOLF("WOLF",(entity) -> ((Wolf)entity).isAngry() && Tweakin.getPlugin().getNMSHandler().matchWolfVariant(entity,"MINECRAFT:WOODS")),
+.
+4c
+import com.github.sachin.tweakin.paper.NBTItem;
+.

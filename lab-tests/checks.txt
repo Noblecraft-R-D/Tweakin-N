@@ -1,0 +1,57 @@
+armor-right-click 右键换甲，手持头盔与已穿头盔交换
+shulker-box-preview 潜影盒预览，关闭后保留 7 颗钻石和另一只空盒，阻止嵌套拖放
+custom-shaped-portals 哭泣的黑曜石 L 形门框点火，检查两处传送门方块
+noteblock-mob-sounds 音符盒侧面放置苦力怕头，检查原音被取消，音效需客户端确认
+reach-around 搜索可搭桥角度，在边沿放置圆石并扣除物品
+fast-leaf-decay 加速清除自然树叶并保留持久树叶
+better-ladder 向下接一节梯子并消耗一件物品
+lapis-in-table 附魔台关闭重开，青金石与铁镐保留，青金石未重复退回
+auto-recipe-unlock 模拟加入，检查工作台配方自动解锁
+nether-portal-coords 写入按八倍比例换算的坐标并清除追踪标签
+swing-through-grass 隔草挥剑，确认牛受到伤害
+coordinate-hud 模拟加入，检查收到动作栏或系统消息包，文字排版需客户端确认
+poison-potato-usage 幼猪停止生长并消耗毒马铃薯
+burn-vine-tip 烧藤蔓阻止蔓延，打火石扣一点耐久
+silence-mobs 命名牌静音和恢复声音
+rotation-wrench 扳手转动橡木原木，保留工具
+bottled-cloud 高空装云，放出云后用石头替换，返还玻璃瓶
+trowel 随机放置工具只提供一种备选方块，检查放置、扣量与工具保留
+confetti-creepers 取消苦力怕爆炸并移除实体，烟花外观需客户端确认
+lava-bucket-trash-can 熔岩桶删除光标上的泥土，桶保留
+slime-in-bucket 装入和放出小史莱姆，保留名字并返还桶
+pat-dogs 抚摸坐下的狼，检查连续触发冷却
+compass-work-everywhere 模拟进入下界，检查指南针磁石目标
+broadcast-sound-nerf 嵌入式连接过滤远处首领音效事件，保留近处及普通事件
+better-sign-edit 潜行打开告示牌编辑器，已上蜡告示牌保持锁定
+hoe-harvesting 潜行连收相邻小麦，检查锄头耐久
+villager-follow-emerald 手持绿宝石块后村民实际靠近玩家
+animal-flee 模拟受击，记录牛的逃跑寻路目标与实际位移
+shear-item-frame 剪刀隐藏有物品的展示框
+snowball-knockback 雪球命中后目标获得击退速度
+infinity-water-bucket 放水不耗桶，冷却期间禁止第二次放水
+mob-heads 牛由玩家击杀后掉落一个头颅
+better-grindstone 将锋利 II 的剑和书放入砂轮，检查附魔书产物
+armored-elytra 铁砧合并钻石胸甲与鞘翅，核对属性和两件原物品的序列化数据
+villager-death-message 村民死亡后收到系统消息
+better-armorstands 盔甲架生成时带手臂，重载后核对 22 个姿势
+armorstand-wand 魔杖打开附近盔甲架的编辑菜单
+shear-name-tag 剪下命名牌，实体清名并掉落命名牌
+lectern-page-reset 从讲台第三页退出，回到第一页
+crafting-table-on-stick 通过背包快捷键打开便携工作台
+infinite-firework 发射烟花后保留原物品
+more-recipes 遍历全部配方并实测白床批量染红
+cauldron-concrete 水炼药锅将 5 个蓝色混凝土粉末转成 5 个混凝土
+better-recovery-compass 制图台用追溯指针生成带地图数据的死亡点地图
+anvil-repair 铁块修复一级铁砧，核对扣量、禁用世界及取消事件
+water-extinguish 喷溅水瓶熄灭牛身上的火焰
+better-bone-meal 骨粉催长仙人掌并消耗骨粉
+jumpy-boats 陆地和水面起跳，检查驾驶员速度包与冷却
+elytra-bombing 滑翔时投放一枚 TNT，检查扣量和冷却
+chicken-shearing 剪鸡毛触发冷却，剪刀损耗一点
+recyclable-wax 斧头刮蜡还原铜块，回收一份蜜脾
+mini-blocks 检查 196 个切石机配方键及头颅产物
+cauldron-mud 水炼药锅将 5 个泥土转成 5 个泥巴
+block-always-drops 破坏末影箱，关闭原掉落并只掉一个箱子
+wandering-trader-announcement 流浪商人生成后附近玩家收到消息
+storm-channeling 引雷三叉戟触发雷雨，原损耗 12 加上 100 后为 112
+grab-chicken 抱鸡获得缓降，放下后移除缓降

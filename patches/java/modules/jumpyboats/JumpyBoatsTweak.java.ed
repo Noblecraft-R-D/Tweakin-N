@@ -1,0 +1,34 @@
+11,27c
+    @EventHandler
+    public void onInput(PlayerInputEvent event) {
+        var player = event.getPlayer();
+        if (!event.getInput().isJump() || player.getCurrentInput().isJump() || event.getInput().isSneak()
+                || !(player.getVehicle() instanceof Boat boat) || containsWorld(player.getWorld())
+                || !hasPermission(player, Permissions.JUMPYBOATS)
+                || (boat.getStatus() != Boat.Status.ON_LAND && boat.getStatus() != Boat.Status.IN_WATER
+                && !boat.isOnGround() && !boat.isInWater())) return;
+        int tick = boat.getTicksLived();
+        if (jumps.containsKey(boat) && tick - jumps.get(boat) < getConfig().getInt("cooldown")) return;
+        boat.setVelocity(boat.getVelocity().add(new Vector(0, getConfig().getDouble("jump-modifier"), 0)));
+        // A client-controlled boat does not reliably receive its own velocity update.
+        var craft = (org.bukkit.craftbukkit.entity.CraftPlayer) player;
+        var vessel = (org.bukkit.craftbukkit.entity.CraftEntity) boat;
+        craft.getHandle().connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(vessel.getHandle()));
+        jumps.put(boat, tick);
+.
+9c
+public class JumpyBoatsTweak extends BaseTweak implements Listener {
+    private final WeakHashMap<Boat, Integer> jumps = new WeakHashMap<>();
+.
+6a
+import org.bukkit.entity.Boat;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerInputEvent;
+import org.bukkit.util.Vector;
+import java.util.WeakHashMap;
+.
+5a
+import com.github.sachin.tweakin.utils.Permissions;
+.
+3,4d

@@ -1,0 +1,69 @@
+289,294c
+    public com.github.sachin.tweakin.paper.PaperBridge getNMSHandler(){
+        return bridge;
+.
+282c
+    public boolean isPost1_21_4(){return true;}
+.
+279,280c
+    public boolean isPost1_20() {return true;}
+    public boolean isPost1_20_2() {return true;}
+.
+277c
+    public boolean isPost1_19_3() {return true;}
+.
+275c
+    public boolean isPost1_19() {return true;}
+.
+273c
+    public boolean isPost1_18() {return true;}
+.
+271c
+    // The plugin descriptor requires Paper 26.3. Keep the original feature gates for the modules.
+    public boolean isPost1_17(){return true;}
+.
+197c
+        if (tweakManager != null) for(BaseTweak t : tweakManager.getTweakList()){
+.
+127d
+96,123d
+80,86c
+        this.isRunningPaper = true;
+.
+77,78d
+75a
+        if (Bukkit.getPluginManager().getPlugin("Tweakin") != null) {
+            getLogger().severe("Tweakin is already installed. Do not load both versions together.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        java.io.File config = new java.io.File(getDataFolder(), "config.yml");
+        if (config.isFile()) {
+            var existing = new org.bukkit.configuration.file.YamlConfiguration();
+            try {
+                existing.load(config);
+                if (existing.contains("modules") || existing.contains("tweaks")) {
+                    throw new IllegalArgumentException("Earlier Tweakin-N configuration found. Back up and move the old plugin folder before switching to upstream.");
+                }
+            } catch (Exception ex) {
+                getLogger().severe("Refusing to overwrite config.yml. " + ex.getMessage());
+                getServer().getPluginManager().disablePlugin(this);
+                return;
+            }
+        }
+.
+64a
+        if (Bukkit.getPluginManager().getPlugin("Tweakin") != null) return;
+.
+58c
+    private List<Permission> permissions = List.of();
+.
+53d
+51c
+    private final com.github.sachin.tweakin.paper.PaperBridge bridge = new com.github.sachin.tweakin.paper.PaperBridge(this);
+.
+27d
+3,6c
+import com.github.sachin.tweakin.acf.CommandReplacements;
+import com.github.sachin.tweakin.acf.PaperCommandManager;
+.

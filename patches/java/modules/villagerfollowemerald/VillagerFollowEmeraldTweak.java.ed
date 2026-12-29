@@ -1,0 +1,35 @@
+37,66c
+    @Override
+    public void unregister() {
+        if (followTask != null) followTask.cancel();
+        super.unregister();
+    }
+.
+15,34c
+public class VillagerFollowEmeraldTweak extends BaseTweak {
+
+    private org.bukkit.scheduler.BukkitTask followTask;
+
+    @Override
+    public void register() {
+        super.register();
+        followTask = org.bukkit.Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            var following = new java.util.HashSet<Villager>();
+            for (var player : org.bukkit.Bukkit.getOnlinePlayers()) {
+                if (containsWorld(player.getWorld()) || player.getGameMode() == org.bukkit.GameMode.SPECTATOR) continue;
+                var inv = player.getInventory();
+                if (inv.getItemInMainHand().getType() != Material.EMERALD_BLOCK
+                        && inv.getItemInOffHand().getType() != Material.EMERALD_BLOCK) continue;
+                for (var villager : player.getWorld().getNearbyEntitiesByType(Villager.class, player.getLocation(), 10)) {
+                    if (!villager.hasAI() || villager.isTrading() || villager.isSleeping() || !following.add(villager)) continue;
+                    villager.lookAt(player);
+                    if (villager.getLocation().distanceSquared(player.getLocation()) > 6.25)
+                        villager.getPathfinder().moveTo(player, 0.6);
+                    else villager.getPathfinder().stopPathfinding();
+                }
+            }
+        }, 1L, 10L);
+.
+9,12d
+5d
+3d

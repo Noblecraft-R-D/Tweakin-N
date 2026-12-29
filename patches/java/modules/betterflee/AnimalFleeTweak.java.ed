@@ -1,0 +1,9 @@
+41c
+                    plugin.getNMSHandler().avoidPlayer(attacked,player,getConfig(),key);
+.
+35c
+                if(getConfig().getBoolean("check-permissions", true) && player.hasPermission(Permissions.FLEEMOBS)) return;
+.
+28c
+    @EventHandler(ignoreCancelled = true)
+.

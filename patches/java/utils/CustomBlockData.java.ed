@@ -1,0 +1,46 @@
+112a
+    @Override
+    public int getSize() { return pdc.getSize(); }
+
+    @Override
+    public PersistentDataType<?, ?> getPrimitiveStorageType(net.kyori.adventure.key.Key key) {
+        return pdc.getPrimitiveStorageType(key);
+    }
+
+.
+104a
+    @Override
+    public void readFromBytes(byte[] bytes, boolean clear) throws java.io.IOException {
+        pdc.readFromBytes(bytes, clear);
+        save();
+.
+103a
+        pdc.copyTo(other, replace);
+    }
+
+    @Override
+    public byte[] serializeToBytes() throws java.io.IOException {
+        return pdc.serializeToBytes();
+    }
+.
+92c
+    public void remove(@NotNull NamespacedKey namespacedKey) {
+.
+82c
+    public <T, Z> Z getOrDefault(@NotNull NamespacedKey namespacedKey, @NotNull PersistentDataType<T, Z> persistentDataType, @NotNull Z z) {
+.
+77c
+    public <T, Z> Z get(@NotNull NamespacedKey namespacedKey, @NotNull PersistentDataType<T, Z> persistentDataType) {
+.
+67c
+        return pdc.has(key);
+.
+61c
+    public <T, Z> boolean has(@NotNull NamespacedKey namespacedKey, @NotNull PersistentDataType<T, Z> persistentDataType) {
+.
+55c
+    public <T, Z> void set(@NotNull NamespacedKey namespacedKey, @NotNull PersistentDataType<T, Z> persistentDataType, @NotNull Z z) {
+.
+12c
+
+.

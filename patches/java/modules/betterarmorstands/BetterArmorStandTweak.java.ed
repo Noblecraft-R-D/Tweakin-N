@@ -1,0 +1,10 @@
+326,329c
+
+.
+72c
+        if (poseManager == null) this.poseManager = new PoseManager(this,posesFile);
+        if (registered && shouldEnable()) poseManager.loadPoses();
+.
+10c
+import com.github.sachin.tweakin.morepersistentdatatypes.DataType;
+.

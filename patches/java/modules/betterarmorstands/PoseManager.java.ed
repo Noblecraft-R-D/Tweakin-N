@@ -1,0 +1,30 @@
+84c
+            var temp = java.nio.file.Files.createTempFile(file.getParentFile().toPath(), "poses-", ".tmp");
+            java.nio.file.Files.writeString(temp, gson.toJson(obj));
+            java.nio.file.Files.move(temp, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+.
+69c
+        try {
+.
+67c
+    public boolean removePose(String id) {
+        if (poses.remove(id) == null) return false;
+        savePoses();
+        return true;
+    }
+
+    private void savePoses(){
+.
+51a
+        savePoses();
+.
+41a
+            poses.clear();
+            poses.putAll(loaded);
+.
+39c
+                    loaded.put(entry.getKey(), new PresetPose(element.get("id").getAsString(),element.get("display").getAsString(),fromJson(element.getAsJsonObject("head")),fromJson(element.getAsJsonObject("torso")),fromJson(element.getAsJsonObject("leftarm")),fromJson(element.getAsJsonObject("rightarm")),fromJson(element.getAsJsonObject("leftleg")),fromJson(element.getAsJsonObject("rightleg"))));
+.
+33c
+        Map<String, PresetPose> loaded = new HashMap<>();
+.

@@ -1,0 +1,7 @@
+27a
+    @EventHandler
+    public void onDrag(org.bukkit.event.inventory.InventoryDragEvent e) {
+        if (e.getInventory().getHolder() instanceof PagedGuiHolder) e.setCancelled(true);
+    }
+
+.

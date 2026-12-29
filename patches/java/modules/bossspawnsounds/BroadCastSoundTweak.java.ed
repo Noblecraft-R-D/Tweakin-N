@@ -1,0 +1,56 @@
+36d
+31,34c
+    private void attach(Player player) {
+        var handle = ((CraftPlayer) player).getHandle();
+        var pipeline = handle.connection.connection.channel.pipeline();
+        if (pipeline.get(NAME) != null || pipeline.get("packet_handler") == null) return;
+        pipeline.addBefore("packet_handler", NAME, new ChannelOutboundHandlerAdapter() {
+            @Override public void write(ChannelHandlerContext ctx, Object msg, ChannelPromise promise) throws Exception {
+                if (msg instanceof ClientboundLevelEventPacket packet) {
+                    int id = packet.getType();
+                    if ((id == 1038 || id == 1023 || id == 1028)
+                            && packet.getPos().distToCenterSqr(handle.position()) > 1600.0) {
+                        promise.trySuccess();
+                        return;
+                    }
+                }
+                ctx.write(msg, promise);
+            }
+        });
+.
+25,28c
+    private void detach(Player player) {
+        var pipeline = ((CraftPlayer) player).getHandle().connection.connection.channel.pipeline();
+        if (pipeline.get(NAME) != null) pipeline.remove(NAME);
+.
+23a
+    @Override public void onDisable() { unregister(); }
+    @EventHandler public void join(PlayerJoinEvent event) { attach(event.getPlayer()); }
+    @EventHandler public void quit(PlayerQuitEvent event) { detach(event.getPlayer()); }
+.
+19,22c
+    @Override public void unregister() {
+        Bukkit.getOnlinePlayers().forEach(this::detach);
+        super.unregister();
+.
+11,17c
+    @Override public void register() {
+        super.register();
+        Bukkit.getOnlinePlayers().forEach(this::attach);
+.
+9c
+public class BroadCastSoundTweak extends BaseTweak implements Listener {
+    private static final String NAME = "tweakin_n_boss_sounds";
+.
+6a
+import io.netty.channel.*;
+import net.minecraft.network.protocol.game.ClientboundLevelEventPacket;
+import org.bukkit.Bukkit;
+import org.bukkit.craftbukkit.entity.CraftPlayer;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+.
+3,4d

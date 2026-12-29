@@ -1,0 +1,8 @@
+122c
+        // Paper rejects a result larger than the stack limit (notably beds).
+        // Scope the increased limit to this batch, never to other items or recipes.
+        ItemStack output = new ItemStack(result);
+        if (output.getMaxStackSize() < 8) output.editMeta(meta -> meta.setMaxStackSize(8));
+        output.setAmount(8);
+        ShapedRecipe recipe = new ShapedRecipe(key,output).shape("XXX", "XYX", "XXX").setIngredient('Y', dye).setIngredient('X', new MaterialChoice(ing));
+.

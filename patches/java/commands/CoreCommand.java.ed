@@ -1,0 +1,113 @@
+393c
+            return sender.hasPermission("tweakin." + permission);
+.
+366c
+        if(tweak.getPoseManager().removePose(id)){
+.
+166a
+    @Subcommand("set")
+    @CommandCompletion("@tweaklist")
+    @CommandInfo(syntax = "&a/tw set &7<tweak> [option] [value]", perm = "tweakin.command.set",
+            description = "lists settings or changes a number or boolean")
+    public void onSetting(CommandSender sender, String[] args) {
+        if (!hasPermission(sender, "command.set")) {
+            sender.sendMessage(messageManager.getMessage("no-permission"));
+            return;
+        }
+        var tweak = args.length == 0 ? null : plugin.getTweakManager().getTweakFromName(args[0]);
+        if (tweak == null || args.length > 3) {
+            sender.sendMessage("/tw set <tweak> [option] [value]");
+            return;
+        }
+        var section = tweak.getConfig();
+        if (args.length == 1) {
+            sender.sendMessage(ChatColor.GOLD + tweak.getName() + " | Click a setting to edit");
+            for (String key : section.getKeys(true)) {
+                Object current = section.get(key);
+                if (!editable(key, current)) continue;
+                String command = "/tw set " + args[0] + " " + key + " ";
+                sender.sendMessage(net.kyori.adventure.text.Component.text(key + " = " + current)
+                        .clickEvent(net.kyori.adventure.text.event.ClickEvent.suggestCommand(command)));
+            }
+            return;
+        }
+        String key = args[1];
+        Object old = section.get(key);
+        if (!editable(key, old)) {
+            sender.sendMessage("Choose a setting from /tw set " + args[0] + ". Use /tw toggle for enabled.");
+            return;
+        }
+        if (args.length == 2) {
+            sender.sendMessage(args[0] + "." + key + " = " + old);
+            return;
+        }
+        try {
+            Object value = parseOption(key, old, args[2]);
+            if (key.equals("duration") && value instanceof Integer duration && duration < 1) throw new IllegalArgumentException();
+            if (key.matches("(min|max)-(effects|flight)")) {
+                String other = (key.startsWith("min-") ? "max-" : "min-") + key.substring(4);
+                int limit = section.getInt(other);
+                if (key.startsWith("min-") ? ((Integer)value >= limit) : ((Integer)value <= limit)) throw new IllegalArgumentException();
+            }
+            var file = new java.io.File(plugin.getDataFolder(), "config.yml");
+            var config = new org.bukkit.configuration.file.YamlConfiguration();
+            config.load(file);
+            String path = args[0] + "." + key;
+            if (!old.equals(config.get(path))) {
+                sender.sendMessage("Configuration changed on disk. Run /tw reload first.");
+                return;
+            }
+            config.set(path, value);
+            config.save(file);
+            plugin.getTweakManager().reload();
+            Object saved = tweak.getConfig().get(key);
+            sender.sendMessage(path + " = " + saved);
+        } catch (IllegalArgumentException invalid) {
+            sender.sendMessage("Invalid value for " + key + ". Current value = " + old);
+        } catch (java.io.IOException | org.bukkit.configuration.InvalidConfigurationException ex) {
+            sender.sendMessage("Could not save config.yml. Check the server log.");
+            plugin.getLogger().severe(ex.getMessage());
+        }
+    }
+
+    private static boolean editable(String key, Object current) {
+        return !key.equals("enabled") && !key.endsWith(".enabled")
+                && (current instanceof Integer || current instanceof Double || current instanceof Boolean);
+    }
+
+    private static Object parseOption(String key, Object old, String value) {
+        if (old instanceof Boolean) {
+            if (!value.equalsIgnoreCase("true") && !value.equalsIgnoreCase("false")) throw new IllegalArgumentException();
+            return Boolean.valueOf(value);
+        }
+        double n = Double.parseDouble(value);
+        double max = switch (key) {
+            case "zoom" -> 4;
+            case "chance" -> 1;
+            case "transparency" -> 100;
+            case "jump-modifier", "walk-speed", "sprint-speed" -> 10;
+            case "max-effects", "min-effects", "max-flight", "min-flight" -> 64;
+            case "range", "max-radius", "max-height", "max-width", "growth-limit" -> 256;
+            default -> 1000000;
+        };
+        if (!Double.isFinite(n) || n < 0 || n > max || (n == 0 && (key.startsWith("max-")
+                || key.startsWith("min-flight") || key.equals("interval-ticks") || key.equals("range"))))
+            throw new IllegalArgumentException();
+        if (old instanceof Integer) return Integer.valueOf(value);
+        return n;
+    }
+
+.
+42a
+        if (args.length == 0 && sender instanceof Player && hasPermission(sender, "command.toggle")) {
+            onConfigureCommand(sender, args);
+            return;
+        }
+.
+32c
+@CommandAlias("tw|tweakin|twn")
+.
+3,4c
+import com.github.sachin.tweakin.acf.BaseCommand;
+import com.github.sachin.tweakin.acf.annotation.*;
+.

@@ -1,0 +1,14 @@
+19c
+      tweakin.command.set: true
+      tweakin.command.givemobhead: true
+.
+7c
+softdepend: [WorldGuard,ExcellentEnchants,EcoEnchants,Enchantssquared,GriefPrevention,Lands,CrashClaim,Towny,ItemsAdder,CombatLogX,TeaksTweaks,CoreProtect,GriefDefender]
+.
+4c
+api-version: '26.3'
+.
+1,2c
+name: Tweakin-N
+version: 9.0.0-N.26.3-dev.1
+.

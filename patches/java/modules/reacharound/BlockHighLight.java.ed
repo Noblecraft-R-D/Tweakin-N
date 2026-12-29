@@ -1,0 +1,25 @@
+47,66d
+15,44c
+public final class BlockHighLight {
+    // The old game_test_add_marker payload no longer exists. Only the builder sees this outline.
+    public static void sendBlockHighlight(Player player, Location loc, int color) {
+        int opacity = color >>> 24;
+        if (opacity == 0) return;
+        var dust = new Particle.DustOptions(Color.fromRGB(color & 0xffffff), 0.3f + opacity / 200f);
+        var p = loc.getBlock().getLocation();
+        for (int i = 0; i < 4; i++) {
+            double x = i & 1, y = i >> 1;
+            for (double d : new double[]{0.0, 0.5, 1.0}) {
+                player.spawnParticle(Particle.DUST, p.clone().add(x, y, d), 1, 0, 0, 0, 0, dust);
+                if (d == 0.5) {
+                    player.spawnParticle(Particle.DUST, p.clone().add(x, d, y), 1, 0, 0, 0, 0, dust);
+                    player.spawnParticle(Particle.DUST, p.clone().add(d, x, y), 1, 0, 0, 0, 0, dust);
+                }
+            }
+.
+12a
+import org.bukkit.Particle;
+.
+3,11c
+import org.bukkit.Color;
+.

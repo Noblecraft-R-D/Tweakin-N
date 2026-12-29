@@ -1,0 +1,9 @@
+72c
+                Player current = getPlayer();
+                if (current == null || !current.isOnline() || !shulkerItem.equals(current.getInventory().getItem(slot))) return;
+                current.openInventory(inventory);
+.
+51,62d
+40c
+
+.

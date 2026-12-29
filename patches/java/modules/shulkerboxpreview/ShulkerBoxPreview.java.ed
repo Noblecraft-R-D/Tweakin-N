@@ -1,0 +1,30 @@
+53c
+            if(box(e.getCurrentItem()) && hasPermission(player, Permissions.SHULKERBOX_CLICK)){
+.
+50a
+            return;
+.
+49d
+43,47c
+            if (getConfig().getBoolean("preview-only") || box(e.getCurrentItem()) || box(e.getCursor())
+                    || e.getClick() == ClickType.NUMBER_KEY || e.getClick() == ClickType.SWAP_OFFHAND
+                    || e.getAction() == InventoryAction.HOTBAR_SWAP || e.getAction() == InventoryAction.COLLECT_TO_CURSOR) {
+.
+38a
+    public void onDrag(org.bukkit.event.inventory.InventoryDragEvent event) {
+        var top = event.getView().getTopInventory();
+        if (!(top.getHolder() instanceof ShulkerGui)) return;
+        if (event.getRawSlots().stream().anyMatch(slot -> slot < top.getSize())
+                && (getConfig().getBoolean("preview-only") || box(event.getOldCursor()))) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+.
+37a
+    private static boolean box(ItemStack item) {
+        return item != null && item.getType().name().endsWith("SHULKER_BOX");
+    }
+
+.

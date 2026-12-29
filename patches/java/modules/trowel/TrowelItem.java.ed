@@ -1,0 +1,8 @@
+80,81c
+            boolean placed;
+            try {
+                placed = getPlugin().getNMSHandler().placeItem(player, loc, player.getInventory().getItem(slot),hitFace,getName(),true);
+            } finally {
+                player.getInventory().setItem(slot,trowel);
+            }
+.

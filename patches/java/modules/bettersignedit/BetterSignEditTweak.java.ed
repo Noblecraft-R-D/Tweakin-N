@@ -1,0 +1,19 @@
+90,91d
+85,88d
+73,83c
+        if (sign.isWaxed() || player.getGameMode() == org.bukkit.GameMode.SPECTATOR) return;
+        if (plugin.griefCompat != null && !plugin.griefCompat.canBuild(player, sign.getLocation(), sign.getType())) return;
+        e.setCancelled(true);
+        player.openSign(sign, sign.getInteractableSideFor(player));
+.
+48,62c
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+.
+41,42d
+35,38d
+32,33d
+24,26d
+22d
+13d
+9d
+3,7d

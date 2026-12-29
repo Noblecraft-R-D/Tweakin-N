@@ -1,0 +1,13 @@
+172c
+        if(e.getAction() != Action.RIGHT_CLICK_AIR || containsWorld(e.getPlayer().getWorld())) return;
+.
+161c
+        if(!registered || containsWorld(player.getWorld()) || !player.getPersistentDataContainer().has(key,PersistentDataType.INTEGER)) return;
+.
+78,85c
+        this.color = getColor(getConfig().getString("color", "204,204,204"), getConfig().getInt("transparency", 50));
+.
+72a
+        currentTasks.values().forEach(task -> task.cancel());
+        currentTasks.clear();
+.

@@ -1,0 +1,3 @@
+35c
+                if (loc.getWorld() != null && loc.getWorld().equals(player.getWorld())) {
+.

@@ -1,0 +1,34 @@
+147c
+        if((page + 1) * maxItemsPerPage < items.size()){
+.
+103a
+        if (!e.isLeftClick()) return;
+        int slot = plugin.getTweakManager().getTweakList().indexOf(tweak);
+        ItemStack next = getModifiedDisplay(tweak.getName(), enabled ? miscItems.DISABLED_BUTTON : miscItems.ENABLED_BUTTON);
+        items.set(slot, next);
+        e.setCurrentItem(next);
+        plugin.getTweakManager().getGuiMap().put(tweak, !enabled);
+.
+95,102c
+        BaseTweak tweak = getTweakName(current);
+        if (tweak == null) return;
+        if (e.isRightClick()) {
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                player.closeInventory();
+                player.performCommand("tw set " + tweak.getName());
+            });
+            return;
+.
+84,93c
+        if (e.getClickedInventory() != inventory || e.getCurrentItem() == null) return;
+        var current = e.getCurrentItem();
+        boolean enabled = ItemBuilder.hasKey(current, "enabled-button");
+        if (!enabled && !ItemBuilder.hasKey(current, "disabled-button")) {
+            handleMiscClicks(e);
+            return;
+.
+48a
+        var lore = meta.hasLore() ? new ArrayList<>(meta.getLore()) : new ArrayList<String>();
+        lore.add(ChatColor.GRAY + "Right-click for settings");
+        meta.setLore(lore);
+.

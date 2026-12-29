@@ -1,0 +1,6 @@
+96c
+    @EventHandler(ignoreCancelled = true)
+.
+55c
+    @EventHandler(ignoreCancelled = true)
+.

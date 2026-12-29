@@ -1,0 +1,6 @@
+146c
+            if(cube.getUniqueId().equals(en.cube.getUniqueId())){
+.
+63c
+        if(e.getHand() != EquipmentSlot.HAND || !hasPermission(player, Permissions.BOTTLEDCLOUD_USE)) return;
+.

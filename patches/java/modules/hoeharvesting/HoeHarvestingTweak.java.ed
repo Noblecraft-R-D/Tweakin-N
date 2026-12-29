@@ -1,0 +1,6 @@
+49c
+        if(containsWorld(player.getWorld()) || !hasPermission(player, Permissions.HOE_HARVESTING)) return;
+.
+45c
+    @EventHandler(ignoreCancelled = true)
+.

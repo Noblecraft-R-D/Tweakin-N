@@ -1,0 +1,9 @@
+283,288c
+        tweakList.add(new RightClickArmor());
+.
+246,262c
+        tweakList.add(new BroadCastSoundTweak());
+        tweakList.add(new BetterSignEditTweak());
+        tweakList.add(new ReachAroundTweak());
+        tweakList.add(new JumpyBoatsTweak());
+.

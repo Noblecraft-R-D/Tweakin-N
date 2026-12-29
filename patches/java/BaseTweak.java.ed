@@ -1,0 +1,6 @@
+61c
+        this.shouldEnable = config.getBoolean("enabled",false);
+.
+3c
+import com.github.sachin.tweakin.acf.BaseCommand;
+.

@@ -1,0 +1,5 @@
+name: TweakinLab
+version: 1.0.0
+main: lab.Lab
+api-version: '26.3'
+depend: [Tweakin-N]

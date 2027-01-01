@@ -1,9 +1,61 @@
 129c
-        if(!isSimilar(item)) return;
+        if(!isInfiniteWater(item)) return;
 .
-114c
-            else if (block.isReplaceable()) {
+86,120c
+    private boolean isInfiniteWater(ItemStack stack) {
+        return stack != null && stack.getType() == Material.WATER_BUCKET && isSimilar(stack);
+    }
+
+    // Paper resolves the actual placement (including waterlogging and cauldrons)
+    // and replaces the used bucket with this event's result in the correct hand.
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onBucketEmpty(PlayerBucketEmptyEvent event) {
+        if (event.getBucket() != Material.WATER_BUCKET) return;
+        Player player = event.getPlayer();
+        ItemStack bucket = player.getInventory().getItem(event.getHand());
+        if (!isInfiniteWater(bucket)) return;
+        Block target = event.getBlock();
+        if (player.hasCooldown(Material.WATER_BUCKET)
+                || !hasPermission(player, Permissions.INFIBUCKET_USE)
+                || target.getWorld().getEnvironment() == Environment.NETHER
+                || (plugin.griefCompat != null
+                    && !plugin.griefCompat.canBuild(player, target.getLocation(), Material.WATER_BUCKET))) {
+            event.setCancelled(true);
+            return;
+        }
+
+        // Keep the original name, enchantments and plugin data. Never write a
+        // slot on the next tick: the player may already have changed hands.
+        ItemStack result = bucket.clone();
+        result.setAmount(1);
+        event.setItemStack(result);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onBucketEmptied(PlayerBucketEmptyEvent event) {
+        if (cooldown > 0 && event.getBucket() == Material.WATER_BUCKET
+                && isInfiniteWater(event.getItemStack())) {
+            event.getPlayer().setCooldown(Material.WATER_BUCKET, cooldown);
+        }
+    }
+.
+76,78c
+                    String rename = anvilView.getRenameText();
+                    if (rename != null && !rename.isBlank()) {
+                        ItemMeta meta = result.getItemMeta();
+                        meta.setDisplayName(rename);
+                        result.setItemMeta(meta);
+                    }
 .
 46c
-            if(isSimilar(e.getItem())){
+            if(isInfiniteWater(e.getItem())){
 .
+42c
+    @EventHandler(ignoreCancelled = true)
+.
+28c
+import org.bukkit.event.player.PlayerBucketEmptyEvent;
+.
+24d
+20d
+16d

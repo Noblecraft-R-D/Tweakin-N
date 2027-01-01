@@ -1,6 +1,6 @@
 # Tweakin-N
 
-[English](README.md) / [下载 JAR](https://github.com/Noblecraft-R-D/Tweakin-N/releases/download/v9.0.0-N.26.3-dev.2/Tweakin-N-9.0.0-N.26.3-dev.2.jar) / [下载源码](https://github.com/Noblecraft-R-D/Tweakin-N/archive/refs/heads/main.zip) / [构建 JAR](#构建-jar)
+[English](README.md) / [下载 JAR](https://github.com/Noblecraft-R-D/Tweakin-N/releases/download/v9.0.0-N.26.3-dev.3/Tweakin-N-9.0.0-N.26.3-dev.3.jar) / [下载源码](https://github.com/Noblecraft-R-D/Tweakin-N/archive/refs/heads/main.zip) / [构建 JAR](#构建-jar)
 
 我们把 sachingorkar 的 [Tweakin](https://github.com/sachingorkar102/Tweakin) 移植到了 Paper 26.3，命名为Tweakin-N，由 Noblecraft R&D 维护。
 原插件的特性可参考作者的旧Spigot页面：https://www.spigotmc.org/resources/tweakin-1-17-1-21-7.93444/
@@ -94,7 +94,7 @@
 
 ## 构建 JAR
 
-当前版本为 `9.0.0-N.26.3-dev.2`。仓库里提供我们改动的代码、补丁和测试。构建时会从 [Tweakin 9.0.0 的源码快照](https://github.com/sachingorkar102/Tweakin/tree/8921ad8ce28a8edaffae67273baaa0c982a41634) 取出原文件，并从原作者的 [Tweakin 9.0.1](https://www.spigotmc.org/resources/tweakin-1-17-1-21-7.93444/) 中读取命令库、语言文件和可选插件的兼容类。
+当前版本为 `9.0.0-N.26.3-dev.3`。仓库里提供我们改动的代码、补丁和测试。构建时会从 [Tweakin 9.0.0 的源码快照](https://github.com/sachingorkar102/Tweakin/tree/8921ad8ce28a8edaffae67273baaa0c982a41634) 取出原文件，并从原作者的 [Tweakin 9.0.1](https://www.spigotmc.org/resources/tweakin-1-17-1-21-7.93444/) 中读取命令库、语言文件和可选插件的兼容类。
 
 在 Windows 上准备好 Git、Node.js 22 或更新版本、JDK 25 和 PowerShell 7，设置好 `JAVA_HOME`。把下面的路径换成已经启动过的 Paper 26.3 build 258 目录和原版插件文件，在仓库根目录运行构建命令。脚本只从 Paper 目录读取编译依赖。
 
@@ -102,4 +102,4 @@
 ./build-paper.ps1 -Paper 'D:\Paper' -Original 'D:\Downloads\Tweakin-9.0.1.jar'
 ```
 
-第一次构建需要联网获取上游源码和 JetBrains annotations。生成的插件是 `target/Tweakin-N-9.0.0-N.26.3-dev.2.jar`。补丁格式和复测条件见[构建说明](BUILD.md)。
+第一次构建需要联网获取上游源码和 JetBrains annotations。生成的插件是 `target/Tweakin-N-9.0.0-N.26.3-dev.3.jar`。补丁格式和复测条件见[构建说明](BUILD.md)。

@@ -27,4 +27,4 @@ Use a separate copy of the generated configuration. Stop the test server before 
 - Use `lab-world|lab-world_nether` for the portal world pair. Set both height ranges in `storm-channeling` to `70-100`.
 - Load the plugin and `.port/TweakinLab.jar` in the disposable server. Wait for `TWNQA PASS re-enable all 57`, stop the server and check the log with `node lab-tests/check.cjs path/to/latest.log`. Review other warnings separately.
 
-The [checklist](lab-tests/checks.txt) records the behavior exercised for each switch. The 93 checkpoints include setup and cleanup.
+The [checklist](lab-tests/checks.txt) records the behavior exercised for each switch. The 100 checkpoints include setup and cleanup. The water bucket test takes the anvil output and uses the survival item handling code. It ticks the cooldown tracker of the test player directly because the simulated connection does not tick.

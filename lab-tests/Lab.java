@@ -325,11 +325,7 @@ public class Lab extends JavaPlugin implements Listener{
             var b=set(-2,0,0,Material.STONE);right(b);
             ok(at(-2,1,0).getType()==Material.COBBLESTONE&&p.getInventory().getItem(3).getAmount()==2&&custom("trowel").isSimilar(held()),"placement/cost");
         });
-        test("infinity-water-bucket",()->{
-            equip("infinity-water-bucket");right(set(-2,0,2,Material.STONE));
-            ok(at(-2,1,2).getType()==Material.WATER&&custom("infinity-water-bucket").isSimilar(held()),"water or bucket");
-            right(set(-3,0,1,Material.STONE));ok(at(-3,1,1).isEmpty(),"cooldown");set(-2,1,2,Material.AIR);
-        });
+        bucketChecks();
         test("infinite-firework",()->{
             equip("infinite-firework");var b=set(0,1,2,Material.STONE);int n=rockets();right(b);
             ok(rockets()>n&&custom("infinite-firework").isSimilar(held()),"rocket or item");
@@ -623,6 +619,125 @@ public class Lab extends JavaPlugin implements Listener{
             ok(manager.getTweakList().stream().allMatch(t->t.registered&&t.shouldEnable()),"not restored");
             int count=0;var iter=Bukkit.recipeIterator();while(iter.hasNext()){iter.next();count++;}
             log("recipes after re-enable "+count);
+        });
+    }
+
+    // Use the server's item-use path. A manually fired PlayerInteractEvent
+    // cannot detect vanilla replacing the used water bucket with an empty one.
+    private ItemStack infiniteBucket;
+    private boolean cancelPour;
+    @EventHandler(priority = EventPriority.HIGH)
+    public void protectPour(PlayerBucketEmptyEvent event) {
+        if (cancelPour && event.getPlayer() == p) event.setCancelled(true);
+    }
+
+    private void pour(InteractionHand hand) {
+        sp.gameMode.useItem(sp, level, sp.getItemInHand(hand), hand);
+    }
+
+    private void checkBucket(EquipmentSlot slot) {
+        var actual = p.getInventory().getItem(slot);
+        ok(actual.equals(infiniteBucket), "lost bucket or its metadata in " + slot + ": " + actual.getType());
+        ok(Arrays.stream(p.getInventory().getContents()).filter(Objects::nonNull)
+                .filter(i -> i.getType()==Material.BUCKET || i.getType()==Material.WATER_BUCKET)
+                .mapToInt(ItemStack::getAmount).sum()==1, "missing or extra bucket");
+    }
+
+    private void aimDown() {
+        stand(0,2,0);
+        sp.snapTo(X+.5,Y+2,Z+.5,0,90);
+        set(0,1,0,Material.AIR);
+        set(0,0,0,Material.STONE);
+    }
+
+    // The local test player has no ticking network connection. Advance its
+    // vanilla cooldown tracker as a connected player would on each tick.
+    private void finishBucketCooldown() {
+        ok(p.getCooldown(Material.WATER_BUCKET)==10, "wrong initial cooldown");
+        for (int i=0; i<9; i++) sp.getCooldowns().tick();
+        ok(p.getCooldown(Material.WATER_BUCKET)==1, "cooldown expired early");
+        sp.getCooldowns().tick();
+        ok(!p.hasCooldown(Material.WATER_BUCKET), "cooldown did not expire");
+    }
+
+    void bucketChecks() {
+        step(1,"infinite water anvil input",()->{
+            stand(0,0,0);
+            p.getInventory().clear();
+            p.setLevel(30);
+            var book=new ItemStack(Material.ENCHANTED_BOOK);
+            book.editMeta(EnchantmentStorageMeta.class,
+                    m->m.addStoredEnchant(org.bukkit.enchantments.Enchantment.INFINITY,1,true));
+            var anvil=p.openAnvil(null,true).getTopInventory();
+            anvil.setItem(0,new ItemStack(Material.WATER_BUCKET));
+            anvil.setItem(1,book);
+        });
+        step(3,"infinite water anvil pickup",()->{
+            var result=top().getItem(2);
+            ok(result!=null && custom("infinity-water-bucket").isSimilar(result),"anvil did not create a tagged bucket");
+            sp.containerMenu.clicked(2,0,net.minecraft.world.inventory.ContainerInput.PICKUP,sp);
+            infiniteBucket=p.getItemOnCursor().clone();
+            ok(custom("infinity-water-bucket").isSimilar(infiniteBucket),"anvil pickup lost marker");
+            ok(p.getLevel()==28,"anvil cost");
+            ok(infiniteBucket.containsEnchantment(org.bukkit.enchantments.Enchantment.INFINITY), "missing enchantment");
+            p.setItemOnCursor(null);
+            p.closeInventory();
+            p.getInventory().setItemInMainHand(infiniteBucket.clone());
+        });
+        step(1,"feature infinity-water-bucket",()->{
+            aimDown();
+            pour(InteractionHand.MAIN_HAND);
+            ok(at(0,1,0).getType()==Material.WATER,"main hand did not pour");
+            checkBucket(EquipmentSlot.HAND);
+            ok(p.getCooldown(Material.WATER_BUCKET)==10,"no cooldown");
+            set(0,1,0,Material.AIR);
+            pour(InteractionHand.MAIN_HAND);
+            ok(at(0,1,0).isEmpty(),"poured during cooldown");
+            checkBucket(EquipmentSlot.HAND);
+        });
+        step(1,"infinite water second pour",()->{
+            finishBucketCooldown();
+            pour(InteractionHand.MAIN_HAND);
+            ok(at(0,1,0).getType()==Material.WATER,"second pour failed");
+            checkBucket(EquipmentSlot.HAND);
+            set(0,1,0,Material.AIR);
+        });
+        step(1,"infinite water offhand and waterlogging",()->{
+            finishBucketCooldown();
+            aimDown();
+            p.getInventory().setItemInOffHand(held().clone());
+            hand(Material.STICK);
+            var slab=set(0,0,0,Material.OAK_SLAB);
+            pour(InteractionHand.OFF_HAND);
+            ok(((org.bukkit.block.data.Waterlogged)slab.getBlockData()).isWaterlogged(),"slab is dry");
+            ok(held().getType()==Material.STICK,"wrong hand changed");
+            checkBucket(EquipmentSlot.OFF_HAND);
+        });
+        step(1,"infinite water protected target",()->{
+            finishBucketCooldown();
+            aimDown();
+            p.getInventory().setItemInMainHand(p.getInventory().getItemInOffHand().clone());
+            p.getInventory().setItemInOffHand(null);
+            cancelPour=true;
+            try {pour(InteractionHand.MAIN_HAND);} finally {cancelPour=false;}
+            ok(at(0,1,0).isEmpty() && !p.hasCooldown(Material.WATER_BUCKET),"cancelled pour changed state");
+            checkBucket(EquipmentSlot.HAND);
+        });
+        step(1,"infinite water cauldron",()->{
+            var cauldron=set(0,0,0,Material.CAULDRON);
+            click(cauldron,BlockFace.UP);
+            ok(cauldron.getType()==Material.WATER_CAULDRON,"cauldron not filled");
+            checkBucket(EquipmentSlot.HAND);
+        });
+        step(1,"ordinary water bucket",()->{
+            finishBucketCooldown();
+            aimDown();
+            hand(Material.WATER_BUCKET);
+            pour(InteractionHand.MAIN_HAND);
+            ok(held().getType()==Material.BUCKET && at(0,1,0).getType()==Material.WATER,"ordinary bucket changed");
+            set(0,1,0,Material.AIR);
+            set(0,0,0,Material.AIR);
+            stand(0,0,0);
         });
     }
 

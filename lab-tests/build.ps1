@@ -2,7 +2,7 @@ param([string]$Jdk = $env:JAVA_HOME)
 $ErrorActionPreference = "Stop"
 Push-Location "$PSScriptRoot/.."
 try {
-    $plugin = (Resolve-Path "target/Tweakin-N-9.0.0-N.26.3-dev.2.jar").Path
+    $plugin = (Resolve-Path "target/Tweakin-N-9.0.0-N.26.3-dev.3.jar").Path
     $classes = New-Item -Type Directory -Path ".port/qa-$([guid]::NewGuid())"
     & "$Jdk/bin/javac.exe" -encoding UTF-8 --release 25 -proc:none -cp "$plugin;.port/lib/*" -d "$classes" lab-tests/LanguageCheck.java
     if ($LASTEXITCODE) { throw "Language check compilation failed" }

@@ -33,10 +33,14 @@
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBucketEmptied(PlayerBucketEmptyEvent event) {
-        if (cooldown > 0 && event.getBucket() == Material.WATER_BUCKET
-                && isInfiniteWater(event.getItemStack())) {
-            event.getPlayer().setCooldown(Material.WATER_BUCKET, cooldown);
+        if (event.getBucket() != Material.WATER_BUCKET || !isInfiniteWater(event.getItemStack())) return;
+        Player player = event.getPlayer();
+        // Survival clients predict an empty bucket. The unchanged server stack
+        // may produce no slot update, so correct the prediction in this tick.
+        if (player.getGameMode() != org.bukkit.GameMode.CREATIVE) {
+            plugin.getNMSHandler().sendHandResult(player, event.getHand(), event.getItemStack());
         }
+        if (cooldown > 0) player.setCooldown(Material.WATER_BUCKET, cooldown);
     }
 .
 76,78c

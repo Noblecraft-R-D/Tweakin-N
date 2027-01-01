@@ -28,7 +28,7 @@ villager-follow-emerald 手持绿宝石块后村民实际靠近玩家
 animal-flee 模拟受击，记录牛的逃跑寻路目标与实际位移
 shear-item-frame 剪刀隐藏有物品的展示框
 snowball-knockback 雪球命中后目标获得击退速度
-infinity-water-bucket 铁砧取出成品并扣 2 级，主手重复放水、副手给台阶含水、灌满炼药锅均保留原桶，检查 10 刻冷却、保护取消和普通水桶
+infinity-water-bucket 铁砧取出成品并扣 2 级，主手重复放水、副手给台阶含水、灌满炼药锅均保留原桶，检查主副手即时同步、快速切槽、10 刻冷却、保护取消和普通水桶
 mob-heads 牛由玩家击杀后掉落一个头颅
 better-grindstone 将锋利 II 的剑和书放入砂轮，检查附魔书产物
 armored-elytra 铁砧合并钻石胸甲与鞘翅，核对属性和两件原物品的序列化数据

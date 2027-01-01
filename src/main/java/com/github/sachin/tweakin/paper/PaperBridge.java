@@ -4,7 +4,9 @@ import com.destroystokyo.paper.profile.ProfileProperty;
 import com.github.sachin.tweakin.Tweakin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.BlockHitResult;
@@ -18,6 +20,7 @@ import org.bukkit.craftbukkit.CraftWorld;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.craftbukkit.inventory.CraftItemStack;
 import org.bukkit.entity.*;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -29,6 +32,12 @@ public final class PaperBridge {
     public PaperBridge(Tweakin plugin) { this.plugin = plugin; }
 
     public NBTItem newItem(ItemStack stack) { return new NBTItem(stack); }
+    public void sendHandResult(Player player, EquipmentSlot hand, ItemStack result) {
+        var handle = ((CraftPlayer) player).getHandle();
+        int slot = hand == EquipmentSlot.OFF_HAND ? Inventory.SLOT_OFFHAND : handle.getInventory().getSelectedSlot();
+        handle.connection.send(new ClientboundSetPlayerInventoryPacket(slot, CraftItemStack.asNMSCopy(result)));
+    }
+
     public void attack(Player player, Entity entity) { player.attack(entity); }
     public List<Entity> getEntitiesWithinRadius(int radius, Entity entity) {
         return entity.getNearbyEntities(radius, radius, radius);

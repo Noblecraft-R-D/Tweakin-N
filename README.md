@@ -1,6 +1,6 @@
 # Tweakin-N
 
-[简体中文](README.zh-CN.md) / [Download JAR](https://github.com/Noblecraft-R-D/Tweakin-N/releases/download/v9.0.0-N.26.3-dev.3/Tweakin-N-9.0.0-N.26.3-dev.3.jar) / [Download source](https://github.com/Noblecraft-R-D/Tweakin-N/archive/refs/heads/main.zip) / [Build the JAR](#build-the-jar)
+[简体中文](README.zh-CN.md) / [Download JAR](https://github.com/Noblecraft-R-D/Tweakin-N/releases/download/v9.0.0-N.26.3-dev.5/Tweakin-N-9.0.0-N.26.3-dev.5.jar) / [Download source](https://github.com/Noblecraft-R-D/Tweakin-N/archive/refs/heads/main.zip) / [Build the JAR](#build-the-jar)
 
 We ported sachingorkar’s [Tweakin](https://github.com/sachingorkar102/Tweakin) to Paper 26.3. Noblecraft R&D maintains this version as Tweakin-N.
 
@@ -95,7 +95,7 @@ The values below apply once you enable a tweak. At normal server speed, 20 ticks
 
 ## Build the JAR
 
-The current build is `9.0.0-N.26.3-dev.3`. This repository contains our code, patches and tests. The build reads the [Tweakin 9.0.0 source snapshot](https://github.com/sachingorkar102/Tweakin/tree/8921ad8ce28a8edaffae67273baaa0c982a41634) and takes the command libraries, translations and optional integrations from the author’s [Tweakin 9.0.1](https://www.spigotmc.org/resources/tweakin-1-17-1-21-7.93444/) JAR.
+The current build is `9.0.0-N.26.3-dev.5`. This repository contains our code, patches and tests. The build reads the [Tweakin 9.0.0 source snapshot](https://github.com/sachingorkar102/Tweakin/tree/8921ad8ce28a8edaffae67273baaa0c982a41634) and takes the command libraries, translations and optional integrations from the author’s [Tweakin 9.0.1](https://www.spigotmc.org/resources/tweakin-1-17-1-21-7.93444/) JAR.
 
 On Windows, install Git, Node.js 22 or later, JDK 25 and PowerShell 7. Set `JAVA_HOME`. Run this command from the repository root, using the paths to a Paper 26.3 build 258 server you’ve started at least once and the original plugin JAR. The script only reads dependencies from the Paper directory.
 
@@ -103,4 +103,4 @@ On Windows, install Git, Node.js 22 or later, JDK 25 and PowerShell 7. Set `JAVA
 ./build-paper.ps1 -Paper 'D:\Paper' -Original 'D:\Downloads\Tweakin-9.0.1.jar'
 ```
 
-The first build needs an internet connection to download the upstream source and JetBrains annotations. You’ll find the plugin in `target/Tweakin-N-9.0.0-N.26.3-dev.3.jar`. See the [build notes](BUILD.md) for the patch format and test setup.
+The first build needs an internet connection to download the upstream source and JetBrains annotations. You’ll find the plugin in `target/Tweakin-N-9.0.0-N.26.3-dev.5.jar`. See the [build notes](BUILD.md) for the patch format and test setup.

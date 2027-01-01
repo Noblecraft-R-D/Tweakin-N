@@ -32,6 +32,7 @@ public class Lab extends JavaPlugin implements Listener{
     World w; ServerLevel level; ServerPlayer sp; Player p;
     final int X=104,Y=80,Z=104;
     Map<String,Integer> packets=new HashMap<>();
+    final List<ClientboundSetPlayerInventoryPacket> bucketUpdates = new ArrayList<>();
     List<Entity> mobs=new ArrayList<>();
     boolean boatPacket=false;
     Item traveler;boolean travel;boolean second;
@@ -42,6 +43,8 @@ public class Lab extends JavaPlugin implements Listener{
         @Override public void send(Packet<?> v,ChannelFutureListener l){count(v);}
         @Override public void send(Packet<?> v){count(v);}
         void count(Packet<?> v){
+            if (v instanceof ClientboundSetPlayerInventoryPacket update
+                    && update.contents().is(net.minecraft.world.item.Items.WATER_BUCKET)) bucketUpdates.add(update);
             if(v instanceof ClientboundBundlePacket bundle)for(var part:bundle.subPackets())count(part);
             if(boat!=null && v instanceof ClientboundSetEntityMotionPacket m && m.id()==boat.getEntityId() && m.movement().y()>.2)boatPacket=true;
             packets.merge(v.getClass().getSimpleName(),1,Integer::sum);}
@@ -632,7 +635,16 @@ public class Lab extends JavaPlugin implements Listener{
     }
 
     private void pour(InteractionHand hand) {
+        bucketUpdates.clear();
         sp.gameMode.useItem(sp, level, sp.getItemInHand(hand), hand);
+    }
+
+    private void checkBucketUpdate(int expectedSlot) {
+        ok(bucketUpdates.size()==1, "expected one immediate water bucket update, got "+bucketUpdates.size());
+        var update=bucketUpdates.getFirst();
+        ok(update.slot()==expectedSlot, "wrong client inventory slot "+update.slot());
+        ok(org.bukkit.craftbukkit.inventory.CraftItemStack.asBukkitCopy(update.contents()).equals(infiniteBucket),
+                "client received a different bucket");
     }
 
     private void checkBucket(EquipmentSlot slot) {
@@ -682,6 +694,7 @@ public class Lab extends JavaPlugin implements Listener{
             ok(infiniteBucket.containsEnchantment(org.bukkit.enchantments.Enchantment.INFINITY), "missing enchantment");
             p.setItemOnCursor(null);
             p.closeInventory();
+            p.getInventory().setHeldItemSlot(6);
             p.getInventory().setItemInMainHand(infiniteBucket.clone());
         });
         step(1,"feature infinity-water-bucket",()->{
@@ -689,17 +702,24 @@ public class Lab extends JavaPlugin implements Listener{
             pour(InteractionHand.MAIN_HAND);
             ok(at(0,1,0).getType()==Material.WATER,"main hand did not pour");
             checkBucket(EquipmentSlot.HAND);
+            checkBucketUpdate(6);
             ok(p.getCooldown(Material.WATER_BUCKET)==10,"no cooldown");
             set(0,1,0,Material.AIR);
             pour(InteractionHand.MAIN_HAND);
             ok(at(0,1,0).isEmpty(),"poured during cooldown");
+            ok(bucketUpdates.isEmpty(),"corrected an unused bucket");
             checkBucket(EquipmentSlot.HAND);
+            p.getInventory().setHeldItemSlot(0);
+            hand(Material.STICK);
         });
         step(1,"infinite water second pour",()->{
+            ok(held().getType()==Material.STICK && bucketUpdates.isEmpty(),"late update after slot switch");
+            p.getInventory().setHeldItemSlot(6);
             finishBucketCooldown();
             pour(InteractionHand.MAIN_HAND);
             ok(at(0,1,0).getType()==Material.WATER,"second pour failed");
             checkBucket(EquipmentSlot.HAND);
+            checkBucketUpdate(6);
             set(0,1,0,Material.AIR);
         });
         step(1,"infinite water offhand and waterlogging",()->{
@@ -712,6 +732,7 @@ public class Lab extends JavaPlugin implements Listener{
             ok(((org.bukkit.block.data.Waterlogged)slab.getBlockData()).isWaterlogged(),"slab is dry");
             ok(held().getType()==Material.STICK,"wrong hand changed");
             checkBucket(EquipmentSlot.OFF_HAND);
+            checkBucketUpdate(40);
         });
         step(1,"infinite water protected target",()->{
             finishBucketCooldown();
@@ -721,13 +742,16 @@ public class Lab extends JavaPlugin implements Listener{
             cancelPour=true;
             try {pour(InteractionHand.MAIN_HAND);} finally {cancelPour=false;}
             ok(at(0,1,0).isEmpty() && !p.hasCooldown(Material.WATER_BUCKET),"cancelled pour changed state");
+            ok(bucketUpdates.isEmpty(),"corrected a cancelled pour");
             checkBucket(EquipmentSlot.HAND);
         });
         step(1,"infinite water cauldron",()->{
             var cauldron=set(0,0,0,Material.CAULDRON);
+            bucketUpdates.clear();
             click(cauldron,BlockFace.UP);
             ok(cauldron.getType()==Material.WATER_CAULDRON,"cauldron not filled");
             checkBucket(EquipmentSlot.HAND);
+            checkBucketUpdate(6);
         });
         step(1,"ordinary water bucket",()->{
             finishBucketCooldown();
@@ -735,6 +759,8 @@ public class Lab extends JavaPlugin implements Listener{
             hand(Material.WATER_BUCKET);
             pour(InteractionHand.MAIN_HAND);
             ok(held().getType()==Material.BUCKET && at(0,1,0).getType()==Material.WATER,"ordinary bucket changed");
+            ok(bucketUpdates.isEmpty(),"ordinary bucket received a refill packet");
+            p.getInventory().setHeldItemSlot(0);
             set(0,1,0,Material.AIR);
             set(0,0,0,Material.AIR);
             stand(0,0,0);

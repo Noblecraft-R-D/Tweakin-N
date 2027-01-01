@@ -113,7 +113,7 @@ items:
   infinity-water-bucket:
     display: "&6无限水桶"
     lore:
-      - "&a倒出水后，桶里仍然有水。"
+      - "&a这个水桶可以无限用"
   armored-elytra:
     display: "&e装甲鞘翅"
     lore:

@@ -57,7 +57,7 @@ try {
         if ($LASTEXITCODE) { throw 'Packaging failed' }
     } finally { Pop-Location }
     $out = New-Item -Type Directory -Path target -Force
-    $file = "$out/Tweakin-N-9.0.0-N.26.3-dev.3.jar"
+    $file = "$out/Tweakin-N-9.0.0-N.26.3-dev.5.jar"
     Copy-Item -LiteralPath "$build/plugin.jar" -Destination $file -Force
     Get-FileHash $file
 } finally { Pop-Location }
